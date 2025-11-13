@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public read for batches catalog and batch content (lectures, notes metadata, tests links)
+    match /batches/{batchId} {
+      allow read: if true;
+      // Only admin can write or delete batches
+      allow create, update, delete: if request.auth != null && request.auth.token.email == 'archanakumariak117@gmail.com';
+
+      // Subcollections (e.g., lectures, notes, tests) inherit same rules — allow read public, write admin
+      match /{sub=**} {
+        allow read: if true;
+        allow write: if request.auth != null && request.auth.token.email == 'archanakumariak117@gmail.com';
+      }
+    }
+
+    // User profiles: users can read/write their own profile; admin can read and update
+    match /users/{userId} {
+      allow read: if request.auth != null && (request.auth.uid == userId || request.auth.token.email == 'archanakumariak117@gmail.com');
+      allow create: if request.auth != null && request.auth.uid == userId; // allow signup to create their profile
+      allow update, delete: if request.auth != null && (request.auth.uid == userId || request.auth.token.email == 'archanakumariak117@gmail.com');
+    }
+
+    // Payments: users can create payment records for themselves; admin can read all
+    match /payments/{paymentId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null && (request.auth.token.email == 'archanakumariak117@gmail.com' || resource.data.userId == request.auth.uid);
+      allow update, delete: if request.auth != null && request.auth.token.email == 'archanakumariak117@gmail.com';
+    }
+
+    // Announcements: only admin can create/update/delete; public can read
+    match /announcements/{annId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null && request.auth.token.email == 'archanakumariak117@gmail.com';
+    }
+
+    // Default: deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

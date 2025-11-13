@@ -1,0 +1,31 @@
+[
+  {
+    "id": "class11-phy",
+    "name": "Class 11 - Physics (Fast Track)",
+    "duration": "6 months",
+    "subjects": ["Physics"],
+    "price": 4999,
+    "description": "A structured Class 11 Physics batch covering fundamentals and problem solving.",
+    "sections": {
+      "lectures": [
+        {"title": "Kinematics - Lecture 1", "url": "https://www.youtube.com/watch?v=unlisted1"},
+        {"title": "Kinematics - Lecture 2", "url": "https://www.youtube.com/watch?v=unlisted2"}
+      ],
+      "notes": [
+        {"title": "Kinematics Notes", "url": "/notes/kinematics.pdf"}
+      ],
+      "tests": [
+        {"title": "DPP 1", "link": "https://forms.gle/dpp1"}
+      ]
+    }
+  },
+  {
+    "id": "class12-chem",
+    "name": "Class 12 - Chemistry (Complete)",
+    "duration": "8 months",
+    "subjects": ["Chemistry"],
+    "price": 5999,
+    "description": "In-depth organic and physical chemistry for Class 12.",
+    "sections": {"lectures": [], "notes": [], "tests": []}
+  }
+]
